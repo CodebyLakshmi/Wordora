@@ -1,0 +1,16 @@
+{
+  "name": "Wordora",
+  "description": "Speak. Understand. Remember. A voice-first English and Tamil vocabulary learning companion with optional AI-powered bilingual explanations and free dictionary fallbacks.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "English and Tamil word explanations",
+    "Optional Gemini AI meaning engine",
+    "Dictionary and translation fallbacks",
+    "Voice input",
+    "Automatic vocabulary saving",
+    "Spaced revision",
+    "Responsive mobile layout"
+  ]
+}
