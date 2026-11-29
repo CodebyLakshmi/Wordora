@@ -459,6 +459,12 @@ export default function App() {
               <div className="example-box"><div className="panel-label">EXAMPLE · ENGLISH</div><p>“{current.example}”</p><button className="text-action" onClick={()=>speak(current.example,'en-IN')}><Volume2 size={14}/> Listen to example</button>{current.exampleTamil && <><div className="panel-label" style={{marginTop:14}}>உதாரணம் · தமிழ்</div><p>{current.exampleTamil}</p><button className="text-action" onClick={()=>speak(current.exampleTamil || '', 'ta-IN')}><Volume2 size={14}/> கேளுங்கள்</button></>}</div>
               {(current.synonyms?.length || current.antonyms?.length) ? <div className="next-review-line" style={{display:'block'}}>{current.synonyms?.length ? <div><b>Synonyms:</b> {current.synonyms.join(', ')}</div> : null}{current.antonyms?.length ? <div style={{marginTop:5}}><b>Antonyms:</b> {current.antonyms.join(', ')}</div> : null}</div> : null}
               <div className="next-review-line"><Clock3 size={15}/> First revision planned for {formatDate(current.nextReviewAt)}</div>
+              <button
+  className="text-action"
+  onClick={() => deleteWord(current.id)}
+>
+  <Trash2 size={15} /> Delete this word
+</button>
             </div>}
             <div className="bottom-grid"><div className="panel recent-panel"><div className="section-heading"><div><div className="eyebrow">KEEP GROWING</div><h3>Recently explored</h3></div><button className="text-action" onClick={()=>setSection('words')}>See all <ChevronRight size={15}/></button></div>{recentWords.length ? recentWords.map(w=><button className="recent-word" key={w.id} onClick={()=>openWord(w)}><span><b>{w.word}</b><small>{w.meaning}</small></span><ChevronRight size={16}/></button>) : <div className="empty-inline">Your first word is one tap away.</div>}</div><div className="panel revision-promo"><div className="promo-icon"><Brain size={20}/></div><div className="eyebrow">MAKE IT STICK</div><h3>Ready to remember?</h3><p>{dueWords.length ? `${dueWords.length} word${dueWords.length===1?' is':'s are'} ready for a quick revision.` : 'Your revision list will appear here when words are due.'}</p><button className="primary-button" onClick={beginReview} disabled={!dueWords.length}>Start revision <ChevronRight size={16}/></button></div></div>
           </section>}
