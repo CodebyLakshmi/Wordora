@@ -2,6 +2,8 @@
 
 Wordora is a voice-first English–Tamil vocabulary learning prototype. Users can type or speak a word, receive simple explanations in English and Tamil, see examples in both languages, and automatically save words for later revision.
 
+https://wordora-livid.vercel.app/
+
 ## Features
 - English and Tamil explanations, examples in both languages, pronunciation playback.
 - English/Tamil voice input using the browser Web Speech API (browser/device support varies).
