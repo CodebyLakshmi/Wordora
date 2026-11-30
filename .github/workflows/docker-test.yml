@@ -1,0 +1,36 @@
+
+name: Wordora Docker Test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  docker-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Start Wordora with Docker Compose
+        run: docker compose up --build -d
+
+      - name: Test application
+        run: |
+          for i in {1..30}; do
+            if curl -fsS http://localhost:3000/health; then
+              break
+            fi
+            sleep 2
+          done
+          curl -fsS http://localhost:3000/health
+          curl -fsS http://localhost:3000/ > /dev/null
+
+      - name: Show logs if needed
+        if: failure()
+        run: docker compose logs
+
+      - name: Stop containers
+        if: always()
+        run: docker compose down
